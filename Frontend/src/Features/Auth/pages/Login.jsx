@@ -1,40 +1,93 @@
-import React, { useState } from 'react'
-import '../../Auth/auth.style.scss'
-import '../../../styles/button.scss'
-import { Link, useNavigate } from 'react-router'
-import { useAuth } from '../hooks/useAuth'
+import React, { useState } from "react";
+import "../../Auth/auth.style.scss";
+import "../../../styles/button.scss";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
+import AnimatedCompass from "./AnimatedCompass"; 
+
 const Login = () => {
-    const {loading,handleLogin}=useAuth();
-    const [email,setemail]=useState("")
-    const [password,setpassword]=useState("")
-    const navigate=useNavigate();
-    const handleSubmit=async(e)=>{
-        e.preventDefault()
-        await handleLogin({email,password})
-        navigate('/')
-    }
-    if(loading)
-        return( <main>Loading....</main>)
+  const { loading, handleLogin } = useAuth();
+
+  const [email, setemail] = useState("");
+  const [password, setpassword] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    await handleLogin({
+      email,
+      password,
+    });
+
+    navigate("/");
+  };
+
+  if (loading) {
+    return <main>Loading...</main>;
+  }
 
   return (
-    <main>
-        <div className="form-container">
-            <h1>Login</h1>
-            <form onSubmit={handleSubmit}>
-                <div className="input-group">
-                    <label htmlFor="email">Email</label>
-                    <input onChange={(e)=>setemail(e.target.value)} type="text" id='email' name='email' placeholder='Enter your email' />
-                </div>
-                <div className="input-group">
-                    <label htmlFor="password">Password</label>
-                    <input onChange={(e)=>setpassword(e.target.value)} type="text" id='password' name='password' placeholder='Enter your password' />
-                </div>
-                <button className='button primary-button'>Login</button>
-            </form>
-            <p>Dosen't have an account? <Link to='/register'>Register</Link></p>
-        </div>
-    </main>
-  )
-}
+    <main className="login-page">
 
-export default Login
+      {/* Left Side */}
+
+      <section className="login-left">
+        <AnimatedCompass />
+      </section>
+
+      {/* Right Side */}
+
+      <section className="login-right">
+
+        <div className="form-container">
+
+          <h1>Welcome Back 👋</h1>
+
+          <p className="subtitle">
+            Login to continue your interview journey.
+          </p>
+
+          <form onSubmit={handleSubmit}>
+
+            <div className="input-group">
+              <label>Email</label>
+
+              <input
+                type="email"
+                placeholder="Enter your email"
+                onChange={(e) => setemail(e.target.value)}
+              />
+            </div>
+
+            <div className="input-group">
+              <label>Password</label>
+
+              <input
+                type="password"
+                placeholder="Enter your password"
+                onChange={(e) => setpassword(e.target.value)}
+              />
+            </div>
+
+            <button className="button primary-button">
+              Login
+            </button>
+
+          </form>
+
+          <p className="register-link">
+            Don't have an account?{" "}
+            <Link to="/register">Register</Link>
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+  );
+};
+
+export default Login;

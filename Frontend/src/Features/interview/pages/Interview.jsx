@@ -84,7 +84,57 @@ const Interview = () => {
 
 
     return (
-        <div className='interview-page'>
+        <div className="interview-page">
+            <section className="report-hero">
+
+    <div className="report-hero-left">
+
+        <span className="report-badge">
+            ✨ AI Generated Report
+        </span>
+
+        <h1>Interview Analysis</h1>
+
+        <p>
+            Personalized interview preparation generated from your
+            resume and the provided job description.
+        </p>
+
+        <div className="overview-card">
+
+            <h3>Report Overview</h3>
+
+            <div className="overview-item">
+                <span>📝 Questions</span>
+                <strong>
+                    {report.technicalQuestions.length +
+                        report.behavioralQuestions.length}
+                </strong>
+            </div>
+
+            <div className="overview-item">
+                <span>🎯 Resume Match</span>
+                <strong>{report.matchScore}%</strong>
+            </div>
+
+            <div className="overview-item">
+                <span>📅 Study Plan</span>
+                <strong>{report.preparationPlan.length} Days</strong>
+            </div>
+
+            <div className="overview-item">
+                <span>⚡ Skill Gaps</span>
+                <strong>{report.skillGaps.length}</strong>
+            </div>
+
+        </div>
+
+        
+
+    </div>
+
+</section>
+    
             <div className='interview-layout'>
 
                 {/* ── Left Nav ── */}
@@ -114,6 +164,50 @@ const Interview = () => {
 
                 {/* ── Center Content ── */}
                 <main className='interview-content'>
+                    <div className="summary-card">
+    <div className="summary-header">
+        <div>
+            <h2>Executive Summary</h2>
+            <p>AI-powered analysis of your resume</p>
+        </div>
+
+        <div className="summary-score">
+            {report.matchScore}%
+        </div>
+    </div>
+
+    <div className="summary-body">
+        <p>
+            Your resume is a <strong>{report.matchScore}%</strong> match for
+            this role. Focus on the highlighted skills below to maximize your
+            interview performance.
+        </p>
+    </div>
+
+    <div className="summary-grid">
+
+        <div className="summary-box strengths">
+            <h4>✓ Strengths</h4>
+
+            <ul>
+                <li>Resume aligns with the role</li>
+                <li>Relevant technical background</li>
+                <li>Strong project experience</li>
+            </ul>
+        </div>
+
+        <div className="summary-box improve">
+            <h4>⚠ Needs Improvement</h4>
+
+            <ul>
+                {report.skillGaps.slice(0,3).map((gap,i)=>(
+                    <li key={i}>{gap.skill}</li>
+                ))}
+            </ul>
+        </div>
+
+    </div>
+</div>
                     {activeNav === 'technical' && (
                         <section>
                             <div className='content-header'>
@@ -163,15 +257,51 @@ const Interview = () => {
                 <aside className='interview-sidebar'>
 
                     {/* Match Score */}
-                    <div className='match-score'>
-                        <p className='match-score__label'>Match Score</p>
-                        <div className={`match-score__ring ${scoreColor}`}>
-                            <span className='match-score__value'>{report.matchScore}</span>
-                            <span className='match-score__pct'>%</span>
-                        </div>
-                        <p className='match-score__sub'>Strong match for this role</p>
-                    </div>
+                    <div className="match-score">
 
+    <p className="match-score__label">
+        Resume Match
+    </p>
+
+    <div className={`progress-ring ${scoreColor}`}>
+
+        <svg viewBox="0 0 120 120">
+
+            <circle
+                className="progress-bg"
+                cx="60"
+                cy="60"
+                r="52"
+            />
+
+            <circle
+                className="progress-value"
+                cx="60"
+                cy="60"
+                r="52"
+                style={{
+                    strokeDashoffset:
+                        327 - (327 * report.matchScore) / 100,
+                }}
+            />
+
+        </svg>
+
+        <div className="progress-text">
+
+            <h2>{report.matchScore}%</h2>
+
+            <span>Match</span>
+
+        </div>
+
+    </div>
+
+    <p className="match-score__sub">
+        Your resume aligns well with the job requirements.
+    </p>
+
+</div>
                     <div className='sidebar-divider' />
 
                     {/* Skill Gaps */}
@@ -179,10 +309,25 @@ const Interview = () => {
                         <p className='skill-gaps__label'>Skill Gaps</p>
                         <div className='skill-gaps__list'>
                             {report.skillGaps.map((gap, i) => (
-                                <span key={i} className={`skill-tag skill-tag--${gap.severity}`}>
-                                    {gap.skill}
-                                </span>
-                            ))}
+
+<div
+    key={i}
+    className={`skill-card skill-card--${gap.severity}`}
+>
+
+    <div>
+
+        <h4>{gap.skill}</h4>
+
+        <span>
+            {gap.severity.toUpperCase()} Priority
+        </span>
+
+    </div>
+
+</div>
+
+))}
                         </div>
                     </div>
 
